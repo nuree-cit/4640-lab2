@@ -1,0 +1,3 @@
+export ENV_USERNAME="admin"
+export ENV_IP="54.187.189.8"
+export ENV_SSH="$HOME/.ssh/wkone"

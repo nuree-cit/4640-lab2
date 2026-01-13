@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# sourcing file to get environment variables
+source another_file
+
+# connecting to remote server via ssh with the varialbes we called, and using heredoc to run commands inside the remote server
+# run chmod to change permission to overwrite the html file
+# using the second heredoc to write the html file with multiple lines of new contents
+# using \ before the dollar sign for date, to provide the command from being executed on local machine instead of remote server
+# using % formatting to format the date as dd/mm/yy
+# reloading nginx to apply the changes after overwriting the html file
+ssh -i "$ENV_SSH" "$ENV_USERNAME@$ENV_IP" << EOF
+sudo chmod 777 /var/www/html/index.nginx-debian.html
+cat << EOF2 > /var/www/html/index.nginx-debian.html
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Hello World</title>
+</head>
+<body>
+  <h1>Hello World!</h1>
+  <p>Today's date is: \$(date +"%d/%m/%Y")</p>
+</body>
+</html>
+EOF2
+sudo systemctl daemon-reload nginx
+EOF

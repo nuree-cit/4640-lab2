@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# sourcing file to get environment variables
+source another_file
+
+# connecting to remote server via ssh with the varialbes we called, and using heredoc to run commands to install nginx
+# using option -y to avoid being prompted for confirmation
+# using option --now to enable and start the nginx
+ssh -i "$ENV_SSH" "$ENV_USERNAME@$ENV_IP" << EOF
+sudo apt update -y && \
+sudo apt install -y nginx
+sudo systemctl enable --now nginx
+EOF
