@@ -74,3 +74,6 @@ EOF2
 sudo systemctl daemon-reload nginx
 EOF
 ```
+
+### Screenshot
+![haha](image.png)
